@@ -1,0 +1,19 @@
+# Install PyTorch FIRST with CUDA for the RTX 4050 (see README, step 2), then:
+#   pip install -r requirements.txt
+sentence-transformers>=3.0
+transformers>=4.40
+sentencepiece>=0.2   # tokenizer for the DeBERTa claim verifier
+protobuf>=4.25
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+pymupdf>=1.24
+pytesseract>=0.3.10
+pillow>=10.0
+numpy>=1.26
+httpx>=0.27
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0

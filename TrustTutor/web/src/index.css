@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  /* The interface itself (tabs, buttons, labels, tables) is not selectable, so clicks
+     and drags don't highlight it. Content worth copying opts back in with .selectable. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.selectable,
+input,
+textarea,
+[contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.selectable button,
+.selectable a {
+  cursor: pointer;
+}
+
+/* Everything clickable shows the hand cursor; disabled controls show "not allowed". */
+button,
+[role='button'],
+[role='option'],
+a[href],
+summary,
+select,
+label:has(> input[type='radio']),
+label:has(> input[type='checkbox']),
+input[type='radio'],
+input[type='checkbox'],
+input[type='file'] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Main tabs: lift + underline on hover */
+.nav-tab {
+  position: relative;
+  transition: background-color 150ms, color 150ms, transform 150ms;
+}
+.nav-tab::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 180ms ease-out;
+}
+.nav-tab:hover {
+  transform: translateY(-1px);
+}
+.nav-tab:hover::after,
+.nav-tab[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* No drag-to-resize handles: text boxes grow with their content (AutoTextarea). */
+textarea {
+  resize: none;
+}

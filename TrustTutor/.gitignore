@@ -1,0 +1,11 @@
+.env
+data/
+material/
+eval/results/*.csv
+__pycache__/
+*.pyc
+.venv/
+venv/
+web/node_modules/
+web/dist/
+.pytest_cache/
